@@ -9,6 +9,7 @@
 #include "db_parser.h"
 #include "product_parser.h"
 #include "util.h"
+#include "mydatastore.h"
 
 using namespace std;
 struct ProdNameSorter {
@@ -29,7 +30,7 @@ int main(int argc, char* argv[])
      * Declare your derived DataStore object here replacing
      *  DataStore type to your derived type
      ****************/
-    DataStore ds;
+    MyDataStore ds;
 
 
 
@@ -100,7 +101,27 @@ int main(int argc, char* argv[])
                 done = true;
             }
 	    /* Add support for other commands here */
-
+            else if(cmd == "ADD"){
+              string name;
+              int hitIndex;
+              if(ss>>name>>hitIndex){
+                if(hitIndex>=1 &&hitIndex<=(int)hits.size()){
+                  ds.addCart(name,hits[hitIndex-1]);
+                }else{
+                  cout<<"Invalid request"<<endl;
+                }
+              }else{cout<<"Invalid request"<<endl;}
+            }else if (cmd=="VIEWCART"){
+              string name;
+              if(ss>>name){
+                ds.viewCart(name);
+              }else{cout<<"Invalid request"<<endl;}
+            }else if (cmd=="BUYCART"){
+              string name;
+              if(ss>>name){
+                ds.buyCart(name);
+              }else{cout<<"Invalid request"<<endl;}
+            }
 
 
 
