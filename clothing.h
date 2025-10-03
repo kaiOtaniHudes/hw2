@@ -4,6 +4,7 @@
 
 class Clothing: public Product{
 public:
+    // clothing constructor initializes the base-class product and then sets the derived specific members 
     Clothing(const std::string name, double price, int qty, const std::string size, const std::string brand):Product("clothing",name,price,qty), size_(size),brand_(brand){}
 
     /**
@@ -33,8 +34,7 @@ public:
     std::string getBrand() const;
 
 protected:
-
-
+    // private members for clothing specific products
     std::string size_, brand_;
 
 };

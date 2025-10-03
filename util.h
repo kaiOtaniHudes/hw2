@@ -14,9 +14,10 @@ template <typename T>
 std::set<T> setIntersection(std::set<T>& s1, std::set<T>& s2)
 {
   std::set<T> intersection;
-  for (const T& i:s1){
-    if (s2.find(i)!=s2.end()){
-      intersection.insert(i);
+  for (const T& i:s1){ // iterate all elements in s1 calling each iteration i
+    // set is stored as balanced BST so searching runs in logn time
+    if (s2.find(i)!=s2.end()){ // check if the find function returns an iterator that isnt the sentinel iterator
+      intersection.insert(i); // insert the common element into the return output
     }
   }
   return intersection;
@@ -24,9 +25,9 @@ std::set<T> setIntersection(std::set<T>& s1, std::set<T>& s2)
 template <typename T>
 std::set<T> setUnion(std::set<T>& s1, std::set<T>& s2)
 {
-  std::set<T> result(s1);
+  std::set<T> result(s1); // copy the first set into the output
 
-  for (const T& i: s2){
+  for (const T& i: s2){ // iterate and add all elements from the second set 
     result.insert(i);
   }
   

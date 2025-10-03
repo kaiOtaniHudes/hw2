@@ -104,26 +104,24 @@ int main(int argc, char* argv[])
             else if(cmd == "ADD"){
               string name;
               int hitIndex;
-              if(ss>>name>>hitIndex){
-                if(hitIndex>=1 &&hitIndex<=(int)hits.size()){
-                  ds.addCart(name,hits[hitIndex-1]);
+              if(ss>>name>>hitIndex){ // attempt to extract username and hit index
+                if(hitIndex>=1 &&hitIndex<=(int)hits.size()){ // check for valid index in bounds of hits
+                  ds.addCart(name,hits[hitIndex-1]); // add the product to user cart
                 }else{
-                  cout<<"Invalid request"<<endl;
+                  cout<<"Invalid request"<<endl; // out of bounds hit index
                 }
-              }else{cout<<"Invalid request"<<endl;}
+              }else{cout<<"Invalid request"<<endl;} // missing username or index
             }else if (cmd=="VIEWCART"){
               string name;
               if(ss>>name){
-                ds.viewCart(name);
-              }else{cout<<"Invalid request"<<endl;}
+                ds.viewCart(name); // from the database object view cart of the username provided
+              }else{cout<<"Invalid request"<<endl;} // valid username not provided
             }else if (cmd=="BUYCART"){
               string name;
               if(ss>>name){
-                ds.buyCart(name);
-              }else{cout<<"Invalid request"<<endl;}
+                ds.buyCart(name); // from the database object call the buyCart on the username provided
+              }else{cout<<"Invalid request"<<endl;} // valid username not provided
             }
-
-
 
             else {
                 cout << "Unknown command" << endl;

@@ -4,6 +4,7 @@
 
 class Movie: public Product{
 public:
+    // Movie constructor initializes the base-class product and then sets the derived specific members 
     Movie(const std::string name, double price, int qty, const std::string genre, const std::string rating):Product("movie",name,price,qty), genre_(genre),rating_(rating){}
 
     /**
@@ -33,8 +34,7 @@ public:
     std::string getRating() const;
 
 protected:
-
-
+// private members for movie specific products
     std::string genre_, rating_;
 
 };

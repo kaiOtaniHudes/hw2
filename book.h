@@ -4,6 +4,7 @@
 
 class Book: public Product{
 public:
+    // Book constructor initializes the base-class product and then sets the derived specific members 
     Book(const std::string name, double price, int qty, const std::string isbn, const std::string author):Product("book",name,price,qty), isbn_(isbn),author_(author){}
 
     /**
@@ -34,7 +35,7 @@ public:
 
 protected:
 
-
+    // private members for book specific products
     std::string isbn_, author_;
 
 };

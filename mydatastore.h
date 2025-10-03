@@ -22,7 +22,7 @@ public:
     /**
      * Adds a user to the data store
      */
-    void addUser(User* u)override;
+    void addUser(User* u) override;
 
     /**
      * Performs a search of products whose keywords match the given "terms"
@@ -41,10 +41,10 @@ public:
     void buyCart(const std::string& username);
 
 private:
-  std::vector<Product*> products_;
-  std::map<std::string, User*> users_;
-  std::map<std::string, std::vector<Product*>> carts_;
-  std::map<std::string, std::set<Product*>> indexMap_;
+  std::vector<Product*> products_; // vector for the list of derived products
+  std::map<std::string, User*> users_; // map for usernames to theier user objets
+  std::map<std::string, std::vector<Product*>> carts_; // map for username to their vector list of products
+  std::map<std::string, std::set<Product*>> indexMap_; // map for keywords to the products associated with a given keyword
 
 };
 
